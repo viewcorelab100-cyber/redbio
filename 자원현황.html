@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자원현황 | 레드바이오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- SUIT 폰트 -->
+    <link href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'SUIT', sans-serif;
+        }
+        
+        /* 글래스모피즘 효과 */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .glass-white {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+        }
+        
+        .bg-gradient-green {
+            background: linear-gradient(135deg, #084734 0%, #0a5c44 100%);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+    <!-- 배경 이미지 -->
+    <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=2070" 
+         alt="배경" 
+         class="fixed inset-0 w-full h-full object-cover -z-10">
+    
+    <!-- 오버레이 -->
+    <div class="fixed inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/50 -z-10"></div>
+    
+    <!-- 상단바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- 로고 -->
+            <div>
+                <h1 class="text-lg md:text-xl font-bold text-white tracking-wider">REDBIO</h1>
+            </div>
+
+            <!-- 중앙 네비게이션 바 (데스크톱만 표시) -->
+            <nav class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+                <div class="glass rounded-full px-3 py-1.5 flex items-center gap-2">
+                    <a href="index.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        메인
+                    </a>
+                    <a href="소개.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        소개
+                    </a>
+                    <a href="자원현황.html" class="px-4 py-1 bg-white/90 text-gray-900 rounded-full text-xs font-semibold hover:bg-white transition-all duration-300">
+                        자원현황
+                    </a>
+                    <a href="detail.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        정보/분양신청
+                    </a>
+                    <a href="게시판.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        알림
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- 오른쪽 버튼들 -->
+            <div class="flex items-center gap-2 md:gap-3">
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobileMenuBtn" class="p-2 lg:hidden">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                
+                <!-- 로그인/회원가입 -->
+                <div class="hidden md:flex glass rounded-full px-3 py-1.5 items-center gap-2">
+                    <a href="로그인.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        로그인
+                    </a>
+                    <a href="회원가입.html" class="px-4 py-1 text-white rounded-full text-xs font-semibold hover:bg-white/10 transition-all duration-300">
+                        회원가입
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 모바일 메뉴 (전체화면 오버레이) -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 lg:hidden hidden">
+        <!-- 배경 오버레이 -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeMobileMenu()"></div>
+        
+        <!-- 메뉴 패널 -->
+        <div class="absolute top-0 right-0 w-64 h-full glass-dark shadow-2xl">
+            <div class="p-6">
+                <!-- 닫기 버튼 -->
+                <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-white/80 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                
+                <!-- 로고 -->
+                <h2 class="text-lg font-bold text-white mb-8 tracking-wider">REDBIO</h2>
+                
+                <!-- 메뉴 항목들 -->
+                <nav class="space-y-2">
+                    <a href="index.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        메인
+                    </a>
+                    <a href="소개.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        소개
+                    </a>
+                    <a href="자원현황.html" class="block px-4 py-3 bg-white/10 text-white rounded-lg text-sm font-semibold hover:bg-white/20 transition-all duration-300">
+                        자원현황
+                    </a>
+                    <a href="detail.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        정보/분양신청
+                    </a>
+                    <a href="게시판.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        알림
+                    </a>
+                </nav>
+                
+                <!-- 로그인/회원가입 -->
+                <div class="mt-6 pt-6 border-t border-white/20 space-y-2">
+                    <a href="로그인.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        로그인
+                    </a>
+                    <a href="회원가입.html" class="block px-4 py-3 bg-white/20 text-white rounded-lg text-sm font-semibold hover:bg-white/30 transition-all duration-300">
+                        회원가입
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="pt-24 md:pt-28 pb-12 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- 페이지 타이틀 -->
+            <div class="mb-8 glass-dark rounded-2xl p-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-white drop-shadow-lg">자원현황</h2>
+                <p class="text-white/80 mt-2">천연물 추출물 및 분석 데이터 통계</p>
+            </div>
+
+            <!-- 통계 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <!-- 총 자원 수 -->
+                <div class="glass-white rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 bg-gradient-green rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-1">1,247</h3>
+                    <p class="text-sm text-gray-600">총 자원 수</p>
+                </div>
+
+                <!-- 분석 완료 -->
+                <div class="glass-white rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 bg-gradient-green rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-1">892</h3>
+                    <p class="text-sm text-gray-600">분석 완료</p>
+                </div>
+
+                <!-- 분양 가능 -->
+                <div class="glass-white rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 bg-gradient-green rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-1">734</h3>
+                    <p class="text-sm text-gray-600">분양 가능</p>
+                </div>
+
+                <!-- 신규 등록 (이번 달) -->
+                <div class="glass-white rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 bg-gradient-green rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-1">23</h3>
+                    <p class="text-sm text-gray-600">이번 달 신규</p>
+                </div>
+            </div>
+
+            <!-- 자원 분포 차트 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- 자원 구분별 현황 -->
+                <div class="glass-white rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-200">자원 구분별 현황</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- 제주소재 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">제주소재</span>
+                                <span class="text-sm font-bold text-gray-900">342</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 27.4%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 육지소재 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">육지소재</span>
+                                <span class="text-sm font-bold text-gray-900">486</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 39%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 해양소재 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">해양소재</span>
+                                <span class="text-sm font-bold text-gray-900">256</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 20.5%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 기타 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">기타</span>
+                                <span class="text-sm font-bold text-gray-900">163</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 13.1%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 분석 방법별 현황 -->
+                <div class="glass-white rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-200">분석 방법별 현황</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- UPLC-Qbd-MS -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">UPLC-Qbd-MS</span>
+                                <span class="text-sm font-bold text-gray-900">412</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 46.2%"></div>
+                            </div>
+                        </div>
+
+                        <!-- HPLC-DAD -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">HPLC-DAD</span>
+                                <span class="text-sm font-bold text-gray-900">287</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 32.2%"></div>
+                            </div>
+                        </div>
+
+                        <!-- UPLC-Q10 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">UPLC-Q10</span>
+                                <span class="text-sm font-bold text-gray-900">134</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 15%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 기타 분석법 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-gray-700">기타</span>
+                                <span class="text-sm font-bold text-gray-900">59</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-green h-3 rounded-full" style="width: 6.6%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 최근 등록 자원 -->
+            <div class="glass-white rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-200">최근 등록 자원</h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">분양번호</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">국명</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">학명</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">자원구분</th>
+                                <th class="px-4 py-3 text-center font-semibold text-gray-700">등록일</th>
+                                <th class="px-4 py-3 text-center font-semibold text-gray-700">분양가능</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-4 py-3 font-medium text-gray-900">제주소재01</td>
+                                <td class="px-4 py-3 text-gray-700">해홍나물</td>
+                                <td class="px-4 py-3 text-gray-600 italic">Suaeda maritima</td>
+                                <td class="px-4 py-3 text-gray-700">제주소재</td>
+                                <td class="px-4 py-3 text-center text-gray-600">2024-11-15</td>
+                                <td class="px-4 py-3 text-center">
+                                    <span class="px-3 py-1 bg-gradient-green text-white text-xs font-semibold rounded-full">Y</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-4 py-3 font-medium text-gray-900">육지소재23</td>
+                                <td class="px-4 py-3 text-gray-700">구절초</td>
+                                <td class="px-4 py-3 text-gray-600 italic">Dendranthema zawadskii</td>
+                                <td class="px-4 py-3 text-gray-700">육지소재</td>
+                                <td class="px-4 py-3 text-center text-gray-600">2024-11-14</td>
+                                <td class="px-4 py-3 text-center">
+                                    <span class="px-3 py-1 bg-gradient-green text-white text-xs font-semibold rounded-full">Y</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-4 py-3 font-medium text-gray-900">해양소재08</td>
+                                <td class="px-4 py-3 text-gray-700">감태</td>
+                                <td class="px-4 py-3 text-gray-600 italic">Ecklonia cava</td>
+                                <td class="px-4 py-3 text-gray-700">해양소재</td>
+                                <td class="px-4 py-3 text-center text-gray-600">2024-11-12</td>
+                                <td class="px-4 py-3 text-center">
+                                    <span class="px-3 py-1 bg-gradient-green text-white text-xs font-semibold rounded-full">Y</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-4 py-3 font-medium text-gray-900">제주소재02</td>
+                                <td class="px-4 py-3 text-gray-700">곰솔</td>
+                                <td class="px-4 py-3 text-gray-600 italic">Pinus thunbergii</td>
+                                <td class="px-4 py-3 text-gray-700">제주소재</td>
+                                <td class="px-4 py-3 text-center text-gray-600">2024-11-10</td>
+                                <td class="px-4 py-3 text-center">
+                                    <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-semibold rounded-full">N</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-4 py-3 font-medium text-gray-900">육지소재24</td>
+                                <td class="px-4 py-3 text-gray-700">돌나물</td>
+                                <td class="px-4 py-3 text-gray-600 italic">Sedum sarmentosum</td>
+                                <td class="px-4 py-3 text-gray-700">육지소재</td>
+                                <td class="px-4 py-3 text-center text-gray-600">2024-11-08</td>
+                                <td class="px-4 py-3 text-center">
+                                    <span class="px-3 py-1 bg-gradient-green text-white text-xs font-semibold rounded-full">Y</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a href="index.html" class="inline-block px-6 py-2.5 bg-gradient-green text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-all duration-300">
+                        전체 자원 검색하기
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // 모바일 메뉴 열기
+        function openMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 모바일 메뉴 닫기
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        // 모바일 메뉴 버튼 이벤트 리스너
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', openMobileMenu);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+

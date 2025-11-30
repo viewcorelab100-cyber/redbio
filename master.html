@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배너 카드 컴포넌트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- SUIT 폰트 -->
+    <link href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'SUIT', sans-serif;
+        }
+        
+        /* 글래스모피즘 효과 */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .glass-white {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-12 px-4">
+    <div class="max-w-7xl mx-auto space-y-12">
+        
+        <!-- 1. 배경 이미지가 있는 배너 카드 (글래스모피즘) -->
+        <div class="relative overflow-hidden rounded-3xl shadow-2xl min-h-[600px] flex items-center justify-center">
+            <!-- 배경 이미지 -->
+            <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=2070" 
+                 alt="배경" 
+                 class="absolute inset-0 w-full h-full object-cover">
+            
+            <!-- 오버레이 -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/40"></div>
+            
+            <!-- 중앙 정렬 콘텐츠 -->
+            <div class="relative z-10 text-center px-8 py-16 max-w-4xl">
+                <!-- 뱃지 -->
+                <div class="inline-flex items-center px-5 py-2 rounded-full glass mb-6">
+                    <span class="text-white text-xs font-semibold">신규</span>
+                </div>
+                
+                <!-- 타이틀 -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-4 leading-snug md:leading-snug lg:leading-normal">
+                    혁신적인 바이오 기술로<br>미래를 만듭니다
+                </h1>
+                
+                <!-- 본문 텍스트 -->
+                <p class="text-lg md:text-xl text-white/90 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    지속 가능한 생명공학 솔루션으로<br>
+                    건강한 내일을 위한 가치를 창출합니다.
+                </p>
+                
+                <!-- 버튼 -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center items-center mb-16">
+                    <!-- CTA 버튼 -->
+                    <button class="px-8 py-2.5 bg-white text-gray-900 rounded-full font-semibold text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                        솔루션 알아보기
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Sub 버튼 -->
+                    <button class="px-8 py-2.5 glass text-white rounded-full font-semibold text-sm hover:bg-white/20 transition-all duration-300">
+                        자세히 보기
+                    </button>
+                </div>
+                
+                <!-- 하단 글래스모피즘 카드들 -->
+                <div class="grid md:grid-cols-2 gap-8 mt-12 max-w-5xl mx-auto">
+                    <!-- 왼쪽 카드 -->
+                    <div class="glass-dark rounded-2xl p-6 text-left hover:scale-105 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">혁신적인 연구 성과</h3>
+                        <p class="text-white/80 text-sm leading-relaxed">
+                            2019년부터 946개 이상의 바이오 기술 연구 프로젝트를 성공적으로 수행했습니다. 
+                            이는 단순한 수치가 아닌, 더 건강한 미래를 위한 약속입니다.
+                        </p>
+                    </div>
+                    
+                    <!-- 오른쪽 카드 -->
+                    <div class="glass-dark rounded-2xl p-6 text-left hover:scale-105 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">임팩트</h3>
+                        <p class="text-white/80 text-sm leading-relaxed">
+                            우리의 바이오 솔루션은 현재 525,555명 이상의 사람들에게 혜택을 제공하고 있습니다. 
+                            수천 개의 가정과 기업, 커뮤니티가 더 나은 삶을 누리고 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 배경 이미지가 없는 배너 카드 (글래스모피즘) -->
+        <div class="relative overflow-hidden rounded-3xl shadow-2xl min-h-[600px] flex items-center justify-center bg-white">
+            <!-- 장식 요소 - 에코프렌들리 그린 -->
+            <div class="absolute top-0 right-0 w-96 h-96 rounded-full filter blur-3xl opacity-10 -translate-y-1/2 translate-x-1/2" style="background-color: #084734;"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full filter blur-3xl opacity-8 translate-y-1/2 -translate-x-1/2" style="background-color: #084734;"></div>
+            <div class="absolute top-1/2 left-1/2 w-64 h-64 rounded-full filter blur-3xl opacity-6 -translate-x-1/2 -translate-y-1/2" style="background-color: #084734;"></div>
+            
+            <!-- 중앙 정렬 콘텐츠 -->
+            <div class="relative z-10 text-center px-8 py-16 max-w-4xl">
+                <!-- 뱃지 -->
+                <div class="inline-flex items-center px-5 py-2 rounded-full glass-white mb-6">
+                    <span class="text-xs font-semibold" style="color: #084734;">특별 제공</span>
+                </div>
+                
+                <!-- 타이틀 -->
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium text-gray-900 mb-4 leading-snug md:leading-snug lg:leading-normal">
+                    지속 가능한<br>바이오 솔루션
+                </h2>
+                
+                <!-- 본문 텍스트 -->
+                <p class="text-lg md:text-xl text-gray-700 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    환경을 생각하는 친환경 바이오 기술로<br>
+                    더 나은 세상을 만들어갑니다.
+                </p>
+                
+                <!-- 버튼 그룹 -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center items-center mb-16">
+                    <!-- CTA 버튼 -->
+                    <button class="px-8 py-2.5 text-white rounded-full font-semibold text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300" style="background-color: #084734;">
+                        프로젝트 보기
+                    </button>
+                    
+                    <!-- Sub 버튼 -->
+                    <button class="px-8 py-2.5 glass-white rounded-full font-semibold text-sm hover:bg-white/25 transition-all duration-300" style="color: #084734;">
+                        카탈로그 다운로드
+                    </button>
+                </div>
+                
+                <!-- 하단 글래스모피즘 카드들 -->
+                <div class="grid md:grid-cols-2 gap-8 mt-12 max-w-5xl mx-auto">
+                    <!-- 왼쪽 카드 -->
+                    <div class="glass-white rounded-2xl p-6 text-left hover:scale-105 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background-color: rgba(8, 71, 52, 0.1);">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #000000;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">친환경 연구</h3>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            자연과 함께하는 지속 가능한 바이오 기술 개발로 
+                            환경 보호와 과학 발전을 동시에 추구합니다.
+                        </p>
+                    </div>
+                    
+                    <!-- 오른쪽 카드 -->
+                    <div class="glass-white rounded-2xl p-6 text-left hover:scale-105 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background-color: rgba(8, 71, 52, 0.1);">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #000000;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">안전한 솔루션</h3>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            엄격한 품질 관리와 안전성 검증을 통해 
+                            신뢰할 수 있는 바이오 제품을 제공합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
+

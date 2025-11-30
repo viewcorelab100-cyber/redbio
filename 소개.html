@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소개 | 레드바이오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- SUIT 폰트 -->
+    <link href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'SUIT', sans-serif;
+        }
+        
+        /* 글래스모피즘 효과 */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .glass-white {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+        }
+        
+        .bg-gradient-green {
+            background: linear-gradient(135deg, #084734 0%, #0a5c44 100%);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+    <!-- 배경 이미지 -->
+    <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=2070" 
+         alt="배경" 
+         class="fixed inset-0 w-full h-full object-cover -z-10">
+    
+    <!-- 오버레이 -->
+    <div class="fixed inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/50 -z-10"></div>
+    
+    <!-- 상단바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- 로고 -->
+            <div>
+                <h1 class="text-lg md:text-xl font-bold text-white tracking-wider">REDBIO</h1>
+            </div>
+
+            <!-- 중앙 네비게이션 바 (데스크톱만 표시) -->
+            <nav class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+                <div class="glass rounded-full px-3 py-1.5 flex items-center gap-2">
+                    <a href="index.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        메인
+                    </a>
+                    <a href="소개.html" class="px-4 py-1 bg-white/90 text-gray-900 rounded-full text-xs font-semibold hover:bg-white transition-all duration-300">
+                        소개
+                    </a>
+                    <a href="자원현황.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        자원현황
+                    </a>
+                    <a href="detail.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        정보/분양신청
+                    </a>
+                    <a href="게시판.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        알림
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- 오른쪽 버튼들 -->
+            <div class="flex items-center gap-2 md:gap-3">
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobileMenuBtn" class="p-2 lg:hidden">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                
+                <!-- 로그인/회원가입 -->
+                <div class="hidden md:flex glass rounded-full px-3 py-1.5 items-center gap-2">
+                    <a href="로그인.html" class="px-4 py-1 text-white/80 rounded-full text-xs font-medium hover:bg-white/10 transition-all duration-300">
+                        로그인
+                    </a>
+                    <a href="회원가입.html" class="px-4 py-1 text-white rounded-full text-xs font-semibold hover:bg-white/10 transition-all duration-300">
+                        회원가입
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 모바일 메뉴 (전체화면 오버레이) -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 lg:hidden hidden">
+        <!-- 배경 오버레이 -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeMobileMenu()"></div>
+        
+        <!-- 메뉴 패널 -->
+        <div class="absolute top-0 right-0 w-64 h-full glass-dark shadow-2xl">
+            <div class="p-6">
+                <!-- 닫기 버튼 -->
+                <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-white/80 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                
+                <!-- 로고 -->
+                <h2 class="text-lg font-bold text-white mb-8 tracking-wider">REDBIO</h2>
+                
+                <!-- 메뉴 항목들 -->
+                <nav class="space-y-2">
+                    <a href="index.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        메인
+                    </a>
+                    <a href="소개.html" class="block px-4 py-3 bg-white/10 text-white rounded-lg text-sm font-semibold hover:bg-white/20 transition-all duration-300">
+                        소개
+                    </a>
+                    <a href="자원현황.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        자원현황
+                    </a>
+                    <a href="detail.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        정보/분양신청
+                    </a>
+                    <a href="게시판.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        알림
+                    </a>
+                </nav>
+                
+                <!-- 로그인/회원가입 -->
+                <div class="mt-6 pt-6 border-t border-white/20 space-y-2">
+                    <a href="로그인.html" class="block px-4 py-3 text-white/80 rounded-lg text-sm font-medium hover:bg-white/10 transition-all duration-300">
+                        로그인
+                    </a>
+                    <a href="회원가입.html" class="block px-4 py-3 bg-white/20 text-white rounded-lg text-sm font-semibold hover:bg-white/30 transition-all duration-300">
+                        회원가입
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="pt-24 md:pt-28 pb-12 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- 페이지 타이틀 -->
+            <div class="mb-8 glass-dark rounded-2xl p-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white drop-shadow-lg mb-3">레드바이오 소재 DB 플랫폼</h2>
+                <p class="text-lg text-white/90">천연물 연구자원의 표준화와 천연물 정보활용 플랫폼 구축으로 식의약 원천소재 개발을 선도합니다</p>
+            </div>
+
+            <!-- 비전 섹션 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="glass-white rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gradient-green rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">우리의 비전</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        천연물 기반 신약 및 건강기능식품 개발을 위한 핵심 연구자원의 체계적 관리와 정보 공유를 통해 
+                        국내 바이오 산업의 경쟁력을 강화하고, 글로벌 천연물 연구의 허브로 성장하고자 합니다.
+                    </p>
+                </div>
+
+                <div class="glass-white rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gradient-green rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">핵심 가치</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        표준화된 천연물 추출물 데이터베이스 구축, 정확한 성분 분석 정보 제공, 
+                        연구자 친화적인 검색 시스템을 통해 연구 효율성을 극대화하고 
+                        산학연 협력을 촉진합니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 주요 서비스 -->
+            <div class="glass-white rounded-2xl p-6 mb-6">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-200">주요 서비스</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 서비스 1 -->
+                    <div class="text-center p-4">
+                        <div class="w-16 h-16 bg-gradient-green rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">천연물 DB</h4>
+                        <p class="text-sm text-gray-600">
+                            국내외 천연물 추출물의 체계적인 분류와 상세한 성분 정보를 제공합니다
+                        </p>
+                    </div>
+
+                    <!-- 서비스 2 -->
+                    <div class="text-center p-4">
+                        <div class="w-16 h-16 bg-gradient-green rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">분석 데이터</h4>
+                        <p class="text-sm text-gray-600">
+                            HPLC, LC-MS 등 다양한 분석기법을 통한 정량/정성 분석 결과를 제공합니다
+                        </p>
+                    </div>
+
+                    <!-- 서비스 3 -->
+                    <div class="text-center p-4">
+                        <div class="w-16 h-16 bg-gradient-green rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">소재 분양</h4>
+                        <p class="text-sm text-gray-600">
+                            연구 목적의 천연물 추출물 및 표본 분양 서비스를 제공합니다
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 연락처 정보 -->
+            <div class="glass-white rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-3 border-b border-gray-200">문의하기</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">이메일</h4>
+                            <p class="text-sm text-gray-600">contact@redbio.kr</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">전화번호</h4>
+                            <p class="text-sm text-gray-600">064-720-3000</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">주소</h4>
+                            <p class="text-sm text-gray-600">제주특별자치도 제주시 아란13길 15 (제주테크노파크)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">운영시간</h4>
+                            <p class="text-sm text-gray-600">평일 09:00 - 18:00 (주말/공휴일 휴무)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // 모바일 메뉴 열기
+        function openMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 모바일 메뉴 닫기
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        // 모바일 메뉴 버튼 이벤트 리스너
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', openMobileMenu);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
